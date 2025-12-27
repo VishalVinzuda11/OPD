@@ -1,0 +1,71 @@
+<h2 class="title">Add Patient</h2>
+
+<form (ngSubmit)="savePatient()" class="form">
+  <input
+    type="text"
+    placeholder="Patient Name"
+    [(ngModel)]="patient.name"
+    name="name"
+    required
+  />
+
+  <input
+    type="number"
+    placeholder="Age"
+    [(ngModel)]="patient.age"
+    name="age"
+    required
+  />
+
+  <select [(ngModel)]="patient.gender" name="gender" required>
+    <option value="" disabled selected>Gender</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <input
+    type="text"
+    placeholder="Phone Number"
+    [(ngModel)]="patient.phone"
+    name="phone"
+    required
+  />
+
+  <input
+    type="text"
+    placeholder="Disease"
+    [(ngModel)]="patient.disease"
+    name="disease"
+  />
+
+  <button type="submit">Save</button>
+</form>
+
+<hr />
+
+<h2 class="title">Patient List</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Age</th>
+      <th>Gender</th>
+      <th>Phone</th>
+      <th>Disease</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let p of patients">
+      <td>{{ p.id }}</td>
+      <td>{{ p.name }}</td>
+      <td>{{ p.age }}</td>
+      <td>{{ p.gender }}</td>
+      <td>{{ p.phone }}</td>
+      <td>{{ p.disease }}</td>
+    </tr>
+  </tbody>
+</table>
